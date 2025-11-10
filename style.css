@@ -1,0 +1,72 @@
+/* Basic Reset and Container Setup */
+.treemap-container {
+    /* Main Layout: Use CSS Grid to arrange the primary columns */
+    display: grid;
+    /* Defines 6 columns, with flexible widths (1fr each) */
+    grid-template-columns: repeat(6, 1fr); 
+    height: 100vh; /* Takes up the full height of the viewport */
+    width: 100%;
+    max-width: 1200px; /* Optional: Sets a max width for presentation */
+    margin: auto;
+    gap: 10px; /* Adds spacing between the main columns/blocks */
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* Styles for all individual block elements */
+.block {
+    background-color: #8cc63f; /* The lime-green color from the image */
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px; /* Spacing between blocks within a column */
+}
+
+/* Specific sizing for Block 1 (The tallest block, spans 1 column) */
+.block-1 {
+    /* Block 1 spans the full height of its column within the grid */
+    grid-row: 1 / -1; 
+    height: auto;
+    margin-bottom: 0; /* Remove margin-bottom as it's the only item in its grid cell */
+}
+
+/* Styles for the column groupings */
+.column {
+    /* Use Flexbox for columns to arrange the blocks vertically */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    /* The blocks inside will fill the space using flex-grow */
+}
+
+/* Individual block sizing using flex-grow (relative height within the column) */
+
+/* Column 2-3 */
+.column-2-3 .block-2 { flex-grow: 1; }
+.column-2-3 .block-3 { flex-grow: 2; } /* Block 3 is visibly taller than 2 */
+
+/* Column 4-6 */
+.column-4-6 .block-4 { flex-grow: 1; }
+.column-4-6 .block-5 { flex-grow: 1.5; }
+.column-4-6 .block-6 { flex-grow: 1.5; }
+
+/* Column 7-10 */
+.column-7-10 .block-7 { flex-grow: 1.5; }
+.column-7-10 .block-8 { flex-grow: 1; }
+.column-7-10 .block-9 { flex-grow: 1; }
+.column-7-10 .block-10 { flex-grow: 0.5; }
+
+/* Column 11-16 (Equal height blocks, so flex-grow: 1) */
+.column-11-16 .block { flex-grow: 1; }
+
+/* Column 17-28 (Equal height blocks, so flex-grow: 1) */
+.column-17-28 .block { flex-grow: 1; }
+
+/* Remove bottom margin from the last block in each column */
+.column > .block:last-child {
+    margin-bottom: 0;
+}
+
